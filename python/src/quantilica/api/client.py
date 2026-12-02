@@ -21,8 +21,8 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import quote
 
-from quantilica._version import __version__
-from quantilica.errors import PROBLEM_TYPE_BASE, error_from_response
+from quantilica.api._version import __version__
+from quantilica.api.errors import PROBLEM_TYPE_BASE, error_from_response
 
 DEFAULT_BASE_URL = "https://quantilica.com/api/v2"
 PAGE_MAX = 10_000
@@ -259,7 +259,8 @@ def _clean(params: Mapping[str, Any] | None) -> dict[str, str]:
         if value is None:
             continue
         if isinstance(value, (list, tuple)):
-            value = ",".join(str(v) for v in value)
+            out[key] = ",".join(str(v) for v in value)
+            continue
         out[key] = value.isoformat() if hasattr(value, "isoformat") else str(value)
     return out
 

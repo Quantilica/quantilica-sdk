@@ -1,17 +1,19 @@
-# quantilica (Python)
+# quantilica-sdk (Python)
 
 SDK oficial da API v2 da Quantilica: séries, lote, busca, divulgações e painéis.
+A distribuição se chama `quantilica-sdk` e o módulo, `quantilica.api` (namespace `quantilica`,
+que convive com `quantilica-core` e `quantilica-cli` no mesmo ambiente).
 
 ## Quickstart (5 minutos)
 
 ```bash
-uv add quantilica            # ou: uv add "quantilica[polars]" / "quantilica[pandas]"
+uv add quantilica-sdk        # ou: uv add "quantilica-sdk[polars]" / "quantilica-sdk[pandas]"
 export QUANTILICA_API_KEY=qd_live_...
 ```
 
 ```python
 import os
-from quantilica import Quantilica
+from quantilica.api import Quantilica
 
 q = Quantilica(api_key=os.environ["QUANTILICA_API_KEY"])
 
@@ -137,7 +139,7 @@ nada (204) devolve `{}`; artefato inexistente levanta `NotFoundError`. Existe ta
 ### Assíncrono
 
 ```python
-from quantilica import AsyncQuantilica
+from quantilica.api import AsyncQuantilica
 
 async with AsyncQuantilica(api_key="qd_live_...") as q:
     obs = await q.series("bcb:433").observations(start="2024-01-01")
@@ -156,7 +158,7 @@ consulta sem o parâmetro) e `PlanUpgradeRequiredError` (`plan`, `entitlement`);
 recurso desligado no portal, `NotFoundError`:
 
 ```python
-from quantilica import InsufficientScopeError
+from quantilica.api import InsufficientScopeError
 
 try:
     q.series("rtn:1").observations()
@@ -176,8 +178,21 @@ except InsufficientScopeError as err:
 Parâmetros: `Quantilica(api_key, base_url, max_retries, backoff_factor,
 max_backoff, cache, cache_size, timeout, http_client)`.
 
+## Desenvolvimento
+
+```bash
+uv sync
+uv run ruff check && uv run ruff format --check
+uv run pyright
+uv run pytest
+```
+
 ## Novidades
 
+- **0.5.0** — o módulo passa de `quantilica` para `quantilica.api` e o pacote é publicado
+  no PyPI como `quantilica-sdk`: troque `from quantilica import Quantilica` por
+  `from quantilica.api import Quantilica`. O pacote deixa de encobrir `quantilica.core` e
+  `quantilica.cli`. Sem outra mudança de comportamento.
 - **0.4.0** — `sdmx_data()` (dados SDMX REST de `/sdmx/data`, em SDMX-JSON como `dict` ou
   SDMX-CSV como `str`), síncrono e assíncrono, e as exceções `PayloadTooLargeError` (413) e
   `ServiceUnavailableError` (503). O cache em memória passa a distinguir o `Accept` do mesmo

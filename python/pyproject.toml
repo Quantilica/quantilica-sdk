@@ -1,22 +1,75 @@
 [project]
-name = "quantilica"
+name = "quantilica-sdk"
 dynamic = ["version"]
 description = "SDK oficial Python da API v2 da Quantilica (séries, lote, busca, divulgações e painéis)."
 readme = "README.md"
+authors = [
+    { name = "Komesu, D.K.", email = "daniel@dkko.me" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
-license = { text = "MIT" }
+keywords = ["quantilica", "api", "sdk", "series-temporais", "brazil"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 dependencies = ["httpx>=0.27"]
 
 [project.optional-dependencies]
 polars = ["polars>=1.0"]
 pandas = ["pandas>=2.0", "pyarrow>=15"]
 
+[project.urls]
+Homepage = "https://github.com/Quantilica/quantilica-sdk"
+Repository = "https://github.com/Quantilica/quantilica-sdk"
+Issues = "https://github.com/Quantilica/quantilica-sdk/issues"
+Changelog = "https://github.com/Quantilica/quantilica-sdk/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9.0",
+    "pyright>=1.1.400",
+    "polars>=1.0",
+    "pandas>=2.0",
+    "pyarrow>=15",
+]
+
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
+# Namespace PEP 420: não existe `src/quantilica/__init__.py`, para conviver com
+# `quantilica-core` e `quantilica-cli` no mesmo ambiente. O módulo é `quantilica.api`.
 [tool.hatch.version]
-path = "src/quantilica/_version.py"
+path = "src/quantilica/api/_version.py"
 
 [tool.hatch.build.targets.wheel]
+sources = ["src"]
 packages = ["src/quantilica"]
+
+[tool.uv]
+required-version = ">=0.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-p", "no:cacheprovider"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+include = ["src", "scripts"]

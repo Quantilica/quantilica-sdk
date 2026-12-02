@@ -1,14 +1,14 @@
-"""SDK oficial Python da API v2 da Quantilica."""
+"""SDK oficial Python da API v2 da Quantilica (``quantilica.api``)."""
 
-from quantilica._version import __version__
-from quantilica.client import (
+from quantilica.api._version import __version__
+from quantilica.api.client import (
     AsyncQuantilica,
     BatchResult,
     ObservationsResult,
     Quantilica,
     RevisionsResult,
 )
-from quantilica.errors import (
+from quantilica.api.errors import (
     InsufficientScopeError,
     InvalidParameterError,
     NotFoundError,
