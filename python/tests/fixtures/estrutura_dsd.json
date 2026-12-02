@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json.sdmx.org/2.1/sdmx-json-structure-schema.json",
+  "meta": {
+    "id": "QUANTILICA_5556083ef1e92961",
+    "test": false,
+    "prepared": "2026-12-02T11:01:39Z",
+    "contentLanguages": [
+      "pt-BR"
+    ],
+    "sender": {
+      "id": "QUANTILICA",
+      "name": "Quantilica"
+    }
+  },
+  "data": {
+    "dataStructures": [
+      {
+        "id": "DSD_INFOSIGA__SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Estrutura de Exemplo: sinistros por município e mês",
+        "description": "Estrutura dos dados de infosiga/sinistros como `format=sdmx-json` os entrega. Compartilhada pelos dataflows das medidas.",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=QUANTILICA:DSD_INFOSIGA__SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "dataStructureComponents": {
+          "dimensionList": {
+            "id": "DimensionDescriptor",
+            "dimensions": [
+              {
+                "id": "FREQ",
+                "position": 0,
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).FREQ",
+                "conceptRoles": [
+                  "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).FREQ"
+                ],
+                "localRepresentation": {
+                  "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_FREQ(1.0)"
+                }
+              },
+              {
+                "id": "REF_AREA",
+                "position": 1,
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).REF_AREA",
+                "conceptRoles": [
+                  "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).REF_AREA"
+                ],
+                "localRepresentation": {
+                  "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_UF_MUN_MICRO_MESO_RGI_RGINT(1.0)"
+                }
+              },
+              {
+                "id": "TIPO_REGISTRO",
+                "position": 2,
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).TIPO_REGISTRO",
+                "localRepresentation": {
+                  "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_INFOSIGA__SINISTROS__TIPO_REGISTRO(1.0)"
+                }
+              }
+            ],
+            "timeDimension": {
+              "id": "TIME_PERIOD",
+              "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).TIME_PERIOD",
+              "localRepresentation": {
+                "format": {
+                  "dataType": "GregorianYearMonth"
+                }
+              }
+            }
+          },
+          "measureList": {
+            "id": "MeasureDescriptor",
+            "measures": [
+              {
+                "id": "OBS_VALUE",
+                "usage": "mandatory",
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).OBS_VALUE",
+                "localRepresentation": {
+                  "format": {
+                    "dataType": "Double"
+                  }
+                }
+              }
+            ]
+          },
+          "attributeList": {
+            "id": "AttributeDescriptor",
+            "attributes": [
+              {
+                "id": "UNIT_MEASURE",
+                "usage": "optional",
+                "attributeRelationship": {
+                  "dataflow": {}
+                },
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).UNIT_MEASURE",
+                "conceptRoles": [
+                  "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).UNIT_MEASURE"
+                ],
+                "localRepresentation": {
+                  "format": {
+                    "dataType": "String"
+                  }
+                }
+              },
+              {
+                "id": "PRELIMINAR_NA_FONTE",
+                "usage": "optional",
+                "attributeRelationship": {
+                  "observation": {}
+                },
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).PRELIMINAR_NA_FONTE",
+                "localRepresentation": {
+                  "format": {
+                    "dataType": "Boolean"
+                  }
+                }
+              },
+              {
+                "id": "OBS_STATUS",
+                "usage": "optional",
+                "attributeRelationship": {
+                  "observation": {}
+                },
+                "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).OBS_STATUS",
+                "conceptRoles": [
+                  "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0).OBS_STATUS"
+                ],
+                "localRepresentation": {
+                  "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_OBS_STATUS(1.0)"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

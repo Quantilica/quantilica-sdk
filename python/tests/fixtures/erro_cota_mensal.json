@@ -1,0 +1,15 @@
+{
+  "type": "https://docs.quantilica.com/problems/quota-exceeded",
+  "title": "Quota mensal excedida",
+  "status": 429,
+  "detail": "Cota mensal de requisições do plano esgotada; reabre em ~2552360 s. Se você precisa de mais volume, registre seu interesse em https://quantilica.com/conta#mais-volume.",
+  "instance": "/api/v2/series/bcb:433",
+  "limit": 100,
+  "remaining": 99,
+  "reset": 2552360,
+  "quota_current": 1,
+  "quota_limit": 1,
+  "quota_remaining": 0,
+  "upgrade_url": "https://quantilica.com/conta#mais-volume",
+  "retry_after": 2552360
+}

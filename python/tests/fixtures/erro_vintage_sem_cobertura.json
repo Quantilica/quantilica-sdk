@@ -1,0 +1,9 @@
+{
+  "type": "https://docs.quantilica.com/problems/vintage-sem-cobertura",
+  "title": "Histórico de revisões sem cobertura para o instante pedido",
+  "status": 400,
+  "detail": "O histórico de revisões desta série só é completo a partir de 2026-05-31T12:00:00+00:00; o instante pedido (2026-05-29T12:00:00+00:00) é anterior.",
+  "instance": "/api/v2/series/bcb:433/observations",
+  "coverage_start": "2026-05-31T12:00:00+00:00",
+  "vintage": "2026-05-29T12:00:00+00:00"
+}

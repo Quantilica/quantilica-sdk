@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/invalid-parameter",
+  "title": "Parâmetro inválido",
+  "status": 400,
+  "detail": "title='format': 'sdmx-json' só se aplica a séries cs:/panel: de conjuntos publicados; 'bcb:433' não é uma. Use um de ('json', 'csv', 'parquet').",
+  "instance": "/api/v2/series/bcb:433/observations",
+  "parameter": "format"
+}

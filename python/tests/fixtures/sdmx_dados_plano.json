@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json.sdmx.org/2.1/sdmx-json-data-schema.json",
+  "meta": {
+    "id": "QUANTILICA_DF_INFOSIGA__SINISTROS__SINISTROS@20261120T120000Z",
+    "test": false,
+    "prepared": "2026-11-20T12:00:00Z",
+    "contentLanguages": [
+      "pt-BR"
+    ],
+    "name": "Exemplo: Sinistros registrados",
+    "sender": {
+      "id": "QUANTILICA",
+      "name": "Quantilica"
+    }
+  },
+  "data": {
+    "structures": [
+      {
+        "name": "Exemplo: Sinistros registrados",
+        "links": [
+          {
+            "href": "https://quantilica.com/api/v2/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL?dimensionAtObservation=AllDimensions",
+            "rel": "request",
+            "title": "Consulta que gerou esta mensagem",
+            "type": "application/vnd.sdmx.data+json; version=2.1.0"
+          },
+          {
+            "href": "https://quantilica.com/api/v2/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+            "rel": "structure",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=QUANTILICA:DSD_INFOSIGA__SINISTROS(1.0)",
+            "title": "Estrutura (DSD) desta mensagem",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          },
+          {
+            "href": "https://quantilica.com/api/v2/sdmx/data/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__SINISTROS/1.0",
+            "rel": "data",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__SINISTROS(1.0)",
+            "title": "Dado do dataflow no SDMX REST (chave por dimensão)",
+            "type": "application/vnd.sdmx.data+json; version=2.1.0"
+          }
+        ],
+        "dimensions": {
+          "dataSet": [
+            {
+              "id": "FREQ",
+              "name": "Frequência",
+              "keyPosition": 0,
+              "roles": [
+                "FREQ"
+              ],
+              "values": [
+                {
+                  "id": "M",
+                  "name": "Mensal"
+                }
+              ]
+            },
+            {
+              "id": "TIPO_REGISTRO",
+              "name": "Tipo de registro",
+              "keyPosition": 2,
+              "values": [
+                {
+                  "id": "FATAL",
+                  "name": "fatal"
+                }
+              ]
+            }
+          ],
+          "series": [],
+          "observation": [
+            {
+              "id": "REF_AREA",
+              "name": "Área de referência",
+              "keyPosition": 1,
+              "roles": [
+                "REF_AREA"
+              ],
+              "values": [
+                {
+                  "id": "SP",
+                  "name": "São Paulo"
+                }
+              ]
+            },
+            {
+              "id": "TIME_PERIOD",
+              "name": "Período",
+              "keyPosition": 3,
+              "roles": [
+                "TIME_PERIOD"
+              ],
+              "values": [
+                {
+                  "id": "2026-04",
+                  "name": "2026-04",
+                  "start": "2026-04-01T00:00:00Z",
+                  "end": "2026-04-30T23:59:59Z"
+                },
+                {
+                  "id": "2026-05",
+                  "name": "2026-05",
+                  "start": "2026-05-01T00:00:00Z",
+                  "end": "2026-05-31T23:59:59Z"
+                },
+                {
+                  "id": "2026-06",
+                  "name": "2026-06",
+                  "start": "2026-06-01T00:00:00Z",
+                  "end": "2026-06-30T23:59:59Z"
+                }
+              ]
+            }
+          ]
+        },
+        "measures": {
+          "observation": [
+            {
+              "id": "OBS_VALUE",
+              "name": "Sinistros registrados",
+              "roles": [
+                "PRIMARY"
+              ],
+              "format": {
+                "dataType": "Double"
+              },
+              "description": "Contagem de sinistros no mês."
+            }
+          ]
+        },
+        "attributes": {
+          "dataSet": [
+            {
+              "id": "UNIT_MEASURE",
+              "name": "Unidade de medida",
+              "roles": [
+                "UNIT_MEASURE"
+              ],
+              "relationship": {
+                "dataflow": {}
+              },
+              "values": [
+                {
+                  "id": "SINISTROS",
+                  "name": "sinistros"
+                }
+              ]
+            }
+          ],
+          "series": [],
+          "observation": [
+            {
+              "id": "PRELIMINAR_NA_FONTE",
+              "name": "Marcado como preliminar pela fonte",
+              "relationship": {
+                "observation": {}
+              },
+              "format": {
+                "dataType": "Boolean"
+              }
+            },
+            {
+              "id": "OBS_STATUS",
+              "name": "Situação da observação",
+              "roles": [
+                "OBS_STATUS"
+              ],
+              "relationship": {
+                "observation": {}
+              },
+              "values": [
+                {
+                  "id": "P",
+                  "name": "Preliminar"
+                }
+              ]
+            }
+          ]
+        },
+        "dataSets": [
+          0
+        ],
+        "description": "Exemplo de nota própria de uma medida. A competência 2026-06 é preliminar: ainda é revisado pela fonte. Dado fictício, só para travar o contrato; não existe no lake. Marcado como preliminar pela fonte: 1 território. Os óbitos são contados na data do registro, não na do sinistro."
+      }
+    ],
+    "dataSets": [
+      {
+        "structure": 0,
+        "action": "Replace",
+        "observations": {
+          "0:0": [
+            10.0,
+            false,
+            null
+          ],
+          "0:1": [
+            15.0,
+            false,
+            null
+          ],
+          "0:2": [
+            13.0,
+            true,
+            0
+          ]
+        },
+        "attributes": [
+          0
+        ]
+      }
+    ]
+  }
+}

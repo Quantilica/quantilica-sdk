@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/insufficient-scope",
+  "title": "Escopo insuficiente",
+  "status": 403,
+  "detail": "Credencial sem o escopo exigido: read:bcb.",
+  "instance": "/api/v2/series/bcb:433/observations",
+  "required_scope": "read:bcb"
+}

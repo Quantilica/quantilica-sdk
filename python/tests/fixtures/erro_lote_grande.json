@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/batch-too-large",
+  "title": "Lote muito grande",
+  "status": 400,
+  "detail": "Limite de 100 QSIDs por lote.",
+  "instance": "/api/v2/series:batch"
+}

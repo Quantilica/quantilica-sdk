@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "date": "2025-02-01",
+      "date_end": null,
+      "type": "delete",
+      "previous_value": 1.31,
+      "value": null,
+      "recorded_at": "2026-06-01T15:00:00+00:00",
+      "origin": "bcb-sgs"
+    },
+    {
+      "date": "2025-07-01",
+      "date_end": null,
+      "type": "insert",
+      "previous_value": null,
+      "value": 0.3,
+      "recorded_at": "2026-06-01T14:00:00+00:00",
+      "origin": "bcb-sgs"
+    }
+  ],
+  "meta": {
+    "qsid": "bcb:433",
+    "source": "bcb",
+    "count": 2,
+    "limit": 2,
+    "next_cursor": "ceyJvIjoyfQ==",
+    "coverage_start": "2026-05-31T12:00:00+00:00"
+  }
+}

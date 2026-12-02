@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/invalid-qsid",
+  "title": "QSID inválida",
+  "status": 400,
+  "detail": "'nao-e-uma-qsid' não tem ':' separando prefix/source e locator",
+  "instance": "/api/v2/series/nao-e-uma-qsid",
+  "qsid": "nao-e-uma-qsid"
+}

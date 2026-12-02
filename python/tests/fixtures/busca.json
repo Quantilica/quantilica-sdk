@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "qsid": "bcb:433",
+      "source": "bcb",
+      "label": "IPCA - variação mensal (série de exemplo)",
+      "unit": "%",
+      "updated_at": "2025-06-01"
+    }
+  ],
+  "meta": {
+    "count": 1,
+    "total": 1,
+    "limit": 25,
+    "offset": 0,
+    "total_is_capped": false,
+    "query": "IPCA",
+    "source": "bcb",
+    "theme": null
+  }
+}

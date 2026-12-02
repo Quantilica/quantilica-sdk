@@ -1,0 +1,14 @@
+{
+  "type": "https://docs.quantilica.com/problems/rate-limit-exceeded",
+  "title": "Rate limit excedido",
+  "status": 429,
+  "detail": "Limite de 1 req/min do plano atingido; reabre em ~21 s.",
+  "instance": "/api/v2/series/bcb:433",
+  "limit": 1,
+  "remaining": 0,
+  "reset": 21,
+  "quota_current": 1,
+  "quota_limit": 100,
+  "quota_remaining": 99,
+  "retry_after": 21
+}

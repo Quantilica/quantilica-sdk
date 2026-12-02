@@ -1,0 +1,9 @@
+{
+  "type": "https://docs.quantilica.com/problems/vintage-recente",
+  "title": "Instante do histórico recente demais",
+  "status": 400,
+  "detail": "O instante pedido (2026-12-02T11:01:39+00:00) é mais novo que o último aceito (2026-12-02T10:01:39.291116+00:00): dados registrados há pouco ainda podem estar em gravação, e a resposta mudaria depois. Para o estado atual, omita o parâmetro 'vintage'.",
+  "instance": "/api/v2/series/bcb:433/observations",
+  "latest_allowed": "2026-12-02T10:01:39.291116+00:00",
+  "vintage": "2026-12-02T11:01:39+00:00"
+}

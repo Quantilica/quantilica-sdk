@@ -1,0 +1,9 @@
+{
+  "type": "https://docs.quantilica.com/problems/plan-upgrade-required",
+  "title": "Recurso indisponível no plano atual",
+  "status": 403,
+  "detail": "O plano 'pro' não inclui o histórico de revisões (parâmetro 'vintage' e rota '/revisions').",
+  "instance": "/api/v2/series/bcb:433/observations",
+  "plan": "pro",
+  "entitlement": "vintage"
+}

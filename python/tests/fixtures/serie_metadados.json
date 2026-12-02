@@ -1,0 +1,13 @@
+{
+  "qsid": "bcb:433",
+  "prefix": "ts",
+  "source": "bcb",
+  "label": "IPCA - variação mensal (série de exemplo)",
+  "unit": "%",
+  "periodicity": "monthly",
+  "license": "public",
+  "data_version": "2025-06-01T00:00:00",
+  "updated_at": "2025-06-01T00:00:00",
+  "titulo_editorial": "IPCA, variação mensal",
+  "lede": "Inflação oficial do Brasil, medida pelo IBGE: variação mensal do preço de uma cesta de consumo das famílias, em %."
+}

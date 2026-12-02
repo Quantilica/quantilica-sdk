@@ -1,0 +1,1301 @@
+{
+  "busca": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "accept": "application/json",
+      "query": {
+        "q": "IPCA",
+        "source": "bcb",
+        "limit": "25",
+        "offset": "0"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "busca.json"
+    }
+  },
+  "busca_vazia": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "accept": "application/json",
+      "query": {
+        "q": "zzzinexistente",
+        "limit": "25",
+        "offset": "0"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "busca_vazia.json"
+    }
+  },
+  "cs_observacoes_json": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/cs:infosiga/sinistros/sinistros/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"1b0ba413a202b07a4e9aba565abd5e29\"",
+        "content-type": "application/json"
+      },
+      "body": "cs_observacoes_json.json"
+    }
+  },
+  "cs_observacoes_sdmx": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/cs:infosiga/sinistros/sinistros/observations",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "format": "sdmx-json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"ee598be61552d793d07b0ad0a7f94021\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "cs_observacoes_sdmx.json"
+    }
+  },
+  "cs_revisoes": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/cs:infosiga/sinistros/sinistros/revisions",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "cs_revisoes.json"
+    }
+  },
+  "erro_cota_mensal": {
+    "replay": false,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "retry-after": "2552360",
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_cota_mensal.json"
+    }
+  },
+  "erro_escopo_insuficiente": {
+    "replay": false,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 403,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_escopo_insuficiente.json"
+    }
+  },
+  "erro_estrutura_inexistente": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/dataflow/QUANTILICA/DF_NADA",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "authenticated": false
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_estrutura_inexistente.json"
+    }
+  },
+  "erro_limite_de_taxa": {
+    "replay": false,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "retry-after": "21",
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_limite_de_taxa.json"
+    }
+  },
+  "erro_lote_grande": {
+    "replay": true,
+    "request": {
+      "method": "POST",
+      "path": "/series:batch",
+      "accept": "application/json",
+      "json": {
+        "qsids": [
+          "bcb:1",
+          "bcb:2",
+          "bcb:3",
+          "bcb:4",
+          "bcb:5",
+          "bcb:6",
+          "bcb:7",
+          "bcb:8",
+          "bcb:9",
+          "bcb:10",
+          "bcb:11",
+          "bcb:12",
+          "bcb:13",
+          "bcb:14",
+          "bcb:15",
+          "bcb:16",
+          "bcb:17",
+          "bcb:18",
+          "bcb:19",
+          "bcb:20",
+          "bcb:21",
+          "bcb:22",
+          "bcb:23",
+          "bcb:24",
+          "bcb:25",
+          "bcb:26",
+          "bcb:27",
+          "bcb:28",
+          "bcb:29",
+          "bcb:30",
+          "bcb:31",
+          "bcb:32",
+          "bcb:33",
+          "bcb:34",
+          "bcb:35",
+          "bcb:36",
+          "bcb:37",
+          "bcb:38",
+          "bcb:39",
+          "bcb:40",
+          "bcb:41",
+          "bcb:42",
+          "bcb:43",
+          "bcb:44",
+          "bcb:45",
+          "bcb:46",
+          "bcb:47",
+          "bcb:48",
+          "bcb:49",
+          "bcb:50",
+          "bcb:51",
+          "bcb:52",
+          "bcb:53",
+          "bcb:54",
+          "bcb:55",
+          "bcb:56",
+          "bcb:57",
+          "bcb:58",
+          "bcb:59",
+          "bcb:60",
+          "bcb:61",
+          "bcb:62",
+          "bcb:63",
+          "bcb:64",
+          "bcb:65",
+          "bcb:66",
+          "bcb:67",
+          "bcb:68",
+          "bcb:69",
+          "bcb:70",
+          "bcb:71",
+          "bcb:72",
+          "bcb:73",
+          "bcb:74",
+          "bcb:75",
+          "bcb:76",
+          "bcb:77",
+          "bcb:78",
+          "bcb:79",
+          "bcb:80",
+          "bcb:81",
+          "bcb:82",
+          "bcb:83",
+          "bcb:84",
+          "bcb:85",
+          "bcb:86",
+          "bcb:87",
+          "bcb:88",
+          "bcb:89",
+          "bcb:90",
+          "bcb:91",
+          "bcb:92",
+          "bcb:93",
+          "bcb:94",
+          "bcb:95",
+          "bcb:96",
+          "bcb:97",
+          "bcb:98",
+          "bcb:99",
+          "bcb:100",
+          "bcb:101"
+        ]
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_lote_grande.json"
+    }
+  },
+  "erro_nao_encontrada": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:9999991",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_nao_encontrada.json"
+    }
+  },
+  "erro_painel_inexistente": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/dashboards/nao-existe",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_painel_inexistente.json"
+    }
+  },
+  "erro_plano_sem_vintage": {
+    "replay": false,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-06-01T12:30:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 403,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_plano_sem_vintage.json"
+    }
+  },
+  "erro_qsid_invalido": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/nao-e-uma-qsid",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_qsid_invalido.json"
+    }
+  },
+  "erro_sdmx_chave_inexistente": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.RJ.NAOEXISTE",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sdmx_chave_inexistente.json"
+    }
+  },
+  "erro_sdmx_consulta_grande": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 413,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sdmx_consulta_grande.json"
+    }
+  },
+  "erro_sdmx_fluxo_inexistente": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_NADA__NADA__NADA",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sdmx_fluxo_inexistente.json"
+    }
+  },
+  "erro_sdmx_periodo_invalido": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "startPeriod": "ontem"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sdmx_periodo_invalido.json"
+    }
+  },
+  "erro_sdmx_tempo_esgotado": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "retry-after": "30",
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sdmx_tempo_esgotado.json"
+    }
+  },
+  "erro_sem_credencial": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433",
+      "accept": "application/json",
+      "authenticated": false
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_sem_credencial.json"
+    }
+  },
+  "erro_vintage_nao_suportado": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/td:investidores/novos/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-06-01T12:30:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_vintage_nao_suportado.json"
+    }
+  },
+  "erro_vintage_recente": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-12-02T11:01:39+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_vintage_recente.json"
+    }
+  },
+  "erro_vintage_sem_cobertura": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-05-29T12:00:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "erro_vintage_sem_cobertura.json"
+    }
+  },
+  "estrutura_curinga_vazio": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/dataflow/OUTRA",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "authenticated": false
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": null
+    }
+  },
+  "estrutura_dsd": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "authenticated": false
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"5556083ef1e92961cb9f3095133da558\"",
+        "content-type": "application/vnd.sdmx.structure+json; version=2.1.0"
+      },
+      "body": "estrutura_dsd.json"
+    }
+  },
+  "estrutura_dsd_304": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "headers": {
+        "If-None-Match": "\"5556083ef1e92961cb9f3095133da558\""
+      },
+      "authenticated": false
+    },
+    "response": {
+      "status": 304,
+      "headers": {
+        "etag": "\"5556083ef1e92961cb9f3095133da558\""
+      },
+      "body": null
+    }
+  },
+  "estrutura_dsd_resumo": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "query": {
+        "references": "children,parents",
+        "detail": "allstubs"
+      },
+      "authenticated": false
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"6478602815de5d98c77090c77cc0ce94\"",
+        "content-type": "application/vnd.sdmx.structure+json; version=2.1.0"
+      },
+      "body": "estrutura_dsd_resumo.json"
+    }
+  },
+  "estrutura_fluxos_resumo": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/dataflow/QUANTILICA",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "query": {
+        "detail": "allstubs"
+      },
+      "authenticated": false
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"836f5c8b5fb1a228828db0ba50190b24\"",
+        "content-type": "application/vnd.sdmx.structure+json; version=2.1.0"
+      },
+      "body": "estrutura_fluxos_resumo.json"
+    }
+  },
+  "estrutura_item_de_codelist": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/structure/codelist/QUANTILICA/CL_FREQ/1.0/M",
+      "accept": "application/vnd.sdmx.structure+json; version=2.1.0",
+      "authenticated": false
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"a9cae956a340927b7a9e1d84d5e56b0d\"",
+        "content-type": "application/vnd.sdmx.structure+json; version=2.1.0"
+      },
+      "body": "estrutura_item_de_codelist.json"
+    }
+  },
+  "lancamentos": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/releases",
+      "accept": "application/json",
+      "query": {
+        "source": "bcb",
+        "limit": "50",
+        "offset": "0"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "lancamentos.json"
+    }
+  },
+  "lote": {
+    "replay": true,
+    "request": {
+      "method": "POST",
+      "path": "/series:batch",
+      "accept": "application/json",
+      "json": {
+        "qsids": [
+          "bcb:433",
+          "bcb:9999991"
+        ],
+        "start": "2025-05-01"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "lote.json"
+    }
+  },
+  "lote_sem_datas": {
+    "replay": true,
+    "request": {
+      "method": "POST",
+      "path": "/series:batch",
+      "accept": "application/json",
+      "json": {
+        "qsids": [
+          "bcb:433"
+        ]
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "lote_sem_datas.json"
+    }
+  },
+  "observacoes": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"01c503a6f9663eacee0a698fcb08d110\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes.json"
+    }
+  },
+  "observacoes_as_of": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "as_of": "2025-04-01",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"e3abd38e9c34bf9054afeabd441c9b68\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_as_of.json"
+    }
+  },
+  "observacoes_csv": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "csv",
+        "limit": "10000"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"df8d889195d97ec307d2b5673eba285b\"",
+        "content-type": "text/csv; charset=utf-8"
+      },
+      "body": "observacoes_csv.csv"
+    }
+  },
+  "observacoes_janela": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "start": "2025-03-01",
+        "end": "2025-05-01",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"53e296674c4596871427e4707d72f2cf\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_janela.json"
+    }
+  },
+  "observacoes_ops": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "ops": "scale(k=10),rolling_sum(window=3)",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"8c234cdaefa15605a3464e262eca3d25\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_ops.json"
+    }
+  },
+  "observacoes_paginada_p1": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json",
+        "limit": "2"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"01c503a6f9663eacee0a698fcb08d110\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_paginada_p1.json"
+    }
+  },
+  "observacoes_paginada_p2": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json",
+        "limit": "2",
+        "cursor": "ceyJvIjoyfQ=="
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"01c503a6f9663eacee0a698fcb08d110\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_paginada_p2.json"
+    }
+  },
+  "observacoes_paginada_p3": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "json",
+        "limit": "2",
+        "cursor": "ceyJvIjo0fQ=="
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"01c503a6f9663eacee0a698fcb08d110\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_paginada_p3.json"
+    }
+  },
+  "observacoes_parquet": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "format": "parquet",
+        "limit": "10000"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"6fbb391fc30d6c7370e2d4572e84c997\"",
+        "content-type": "application/vnd.apache.parquet"
+      },
+      "body": "observacoes_parquet.parquet"
+    }
+  },
+  "observacoes_sdmx_fora_do_publicado": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "format": "sdmx-json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/problem+json"
+      },
+      "body": "observacoes_sdmx_fora_do_publicado.json"
+    }
+  },
+  "observacoes_vintage_apos_alta": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-06-01T13:30:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"07972d84f70515a0db189789df3f2ede\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_vintage_apos_alta.json"
+    }
+  },
+  "observacoes_vintage_atual": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-06-01T15:30:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"5c200abb92fc5e896d11a6304309baf7\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_vintage_atual.json"
+    }
+  },
+  "observacoes_vintage_csv": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-05-31",
+        "format": "csv",
+        "limit": "10000"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"65065df012651e01411e98c8a7f7c759\"",
+        "content-type": "text/csv; charset=utf-8"
+      },
+      "body": "observacoes_vintage_csv.csv"
+    }
+  },
+  "observacoes_vintage_data": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-05-31",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"599fed9d0754c9fc22ec1177b95bcaad\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_vintage_data.json"
+    }
+  },
+  "observacoes_vintage_inicio": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/observations",
+      "accept": "application/json",
+      "query": {
+        "vintage": "2026-06-01T12:30:00+00:00",
+        "format": "json"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"dedd714ff38fcffccb7658e6d0e97a99\"",
+        "content-type": "application/json"
+      },
+      "body": "observacoes_vintage_inicio.json"
+    }
+  },
+  "painel": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/dashboards/painel-exemplo",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "painel.json"
+    }
+  },
+  "painel_dados": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/dashboards/painel-exemplo/data",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "painel_dados.json"
+    }
+  },
+  "revisoes_filtros": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/revisions",
+      "accept": "application/json",
+      "query": {
+        "start": "2025-01-01",
+        "end": "2025-07-01",
+        "since": "2026-06-01T12:30:00+00:00"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "revisoes_filtros.json"
+    }
+  },
+  "revisoes_p1": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/revisions",
+      "accept": "application/json",
+      "query": {
+        "limit": "2"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "revisoes_p1.json"
+    }
+  },
+  "revisoes_p2": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433/revisions",
+      "accept": "application/json",
+      "query": {
+        "limit": "2",
+        "cursor": "ceyJvIjoyfQ=="
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "revisoes_p2.json"
+    }
+  },
+  "sdmx_dados_csv": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP+RJ.FATAL",
+      "accept": "application/vnd.sdmx.data+csv; version=2.0.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"f7727e8fa64ddf4812f0befdab76778f\"",
+        "content-type": "application/vnd.sdmx.data+csv; version=2.0.0; charset=utf-8"
+      },
+      "body": "sdmx_dados_csv.csv"
+    }
+  },
+  "sdmx_dados_janela": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "startPeriod": "2026-05",
+        "endPeriod": "2026-05"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"018de2d5b50404ca9a180682be69621a\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_janela.json"
+    }
+  },
+  "sdmx_dados_json": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP+RJ.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"9ad967313206763ef38c21b30cafa35b\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_json.json"
+    }
+  },
+  "sdmx_dados_json_com_versao": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/QUANTILICA,DF_INFOSIGA__SINISTROS__SINISTROS,1.0/M.SP+RJ.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"9ad967313206763ef38c21b30cafa35b\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_json_com_versao.json"
+    }
+  },
+  "sdmx_dados_plano": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "dimensionAtObservation": "AllDimensions"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"b61480b41f88bf5bf1d724fc5206a238\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_plano.json"
+    }
+  },
+  "sdmx_dados_sem_chave": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"ff89a5914a8789ea7f4df919a2aef9bc\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_sem_chave.json"
+    }
+  },
+  "sdmx_dados_ultimo": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "lastNObservations": "1"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"6281747695f00a83ea2ff6b66163bec2\"",
+        "content-type": "application/vnd.sdmx.data+json; version=2.1.0"
+      },
+      "body": "sdmx_dados_ultimo.json"
+    }
+  },
+  "sdmx_dados_vazio_csv": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.RJ.",
+      "accept": "application/vnd.sdmx.data+csv; version=2.0.0",
+      "query": {
+        "startPeriod": "2020",
+        "endPeriod": "2020"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": null
+    }
+  },
+  "sdmx_dados_vazio_json": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.RJ.",
+      "accept": "application/vnd.sdmx.data+json; version=2.1.0",
+      "query": {
+        "startPeriod": "2020",
+        "endPeriod": "2020"
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": null
+    }
+  },
+  "serie_metadados": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433",
+      "accept": "application/json",
+      "authenticated": true
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "etag": "\"2bec64f20b3b385a82d96e954ea106b6\"",
+        "content-type": "application/json"
+      },
+      "body": "serie_metadados.json"
+    }
+  },
+  "serie_metadados_304": {
+    "replay": true,
+    "request": {
+      "method": "GET",
+      "path": "/series/bcb:433",
+      "accept": "application/json",
+      "headers": {
+        "If-None-Match": "\"2bec64f20b3b385a82d96e954ea106b6\""
+      },
+      "authenticated": true
+    },
+    "response": {
+      "status": 304,
+      "headers": {
+        "etag": "\"2bec64f20b3b385a82d96e954ea106b6\""
+      },
+      "body": null
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/not-found",
+  "title": "Sem dados para a chave",
+  "status": 404,
+  "detail": "Nenhuma observação de DF_INFOSIGA__SINISTROS__SINISTROS para a chave M.RJ.NAOEXISTE no período pedido.",
+  "instance": "/api/v2/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.RJ.NAOEXISTE"
+}

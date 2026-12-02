@@ -1,0 +1,18 @@
+{
+  "slug": "painel-exemplo",
+  "title": "Painel de exemplo",
+  "short_title": "Exemplo",
+  "description": "Painel público de exemplo",
+  "icon": "bi-grid-1x2",
+  "badge": "",
+  "owner_app": "core",
+  "visibility": "public",
+  "spec_version": 1,
+  "spec_hash": null,
+  "qsids": [
+    "bcb:433"
+  ],
+  "sources": [
+    "bcb"
+  ]
+}

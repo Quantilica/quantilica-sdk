@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/not-found",
+  "title": "Série não encontrada",
+  "status": 404,
+  "detail": "Nenhuma série resolvida para 'bcb:9999991'.",
+  "instance": "/api/v2/series/bcb:9999991",
+  "qsid": "bcb:9999991"
+}

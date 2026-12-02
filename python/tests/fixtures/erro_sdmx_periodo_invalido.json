@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/invalid-parameter",
+  "title": "Parâmetro inválido",
+  "status": 400,
+  "detail": "title='startPeriod': 'ontem' não é um período (use AAAA, AAAA-MM, AAAA-MM-DD, AAAA-Qn ou AAAA-Sn).",
+  "instance": "/api/v2/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL",
+  "parameter": "startPeriod"
+}

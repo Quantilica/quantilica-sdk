@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json.sdmx.org/2.1/sdmx-json-structure-schema.json",
+  "meta": {
+    "id": "QUANTILICA_836f5c8b5fb1a228",
+    "test": false,
+    "prepared": "2026-12-02T11:01:40Z",
+    "contentLanguages": [
+      "pt-BR"
+    ],
+    "sender": {
+      "id": "QUANTILICA",
+      "name": "Quantilica"
+    }
+  },
+  "data": {
+    "dataflows": [
+      {
+        "id": "DF_INFOSIGA__SINISTROS__SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Sinistros registrados",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas por 100 sinistros",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas por sinistro",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      }
+    ]
+  }
+}

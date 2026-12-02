@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "date": "2025-04-01",
+      "value": 0.38
+    },
+    {
+      "date": "2025-05-01",
+      "value": 0.26
+    }
+  ],
+  "meta": {
+    "qsid": "bcb:433",
+    "unit": "%",
+    "periodicity": "monthly",
+    "source": "bcb",
+    "label": "IPCA - variação mensal (série de exemplo)",
+    "license": "public",
+    "count": 2,
+    "total": 6,
+    "limit": 2,
+    "data_version": "2025-06-01T00:00:00",
+    "next_cursor": "ceyJvIjo0fQ=="
+  }
+}

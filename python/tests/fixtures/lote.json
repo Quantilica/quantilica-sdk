@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "qsid": "bcb:433",
+      "found": true,
+      "data": [
+        {
+          "date": "2025-05-01",
+          "value": 0.26
+        },
+        {
+          "date": "2025-06-01",
+          "value": 0.24
+        },
+        {
+          "date": "2025-07-01",
+          "value": 0.3
+        }
+      ],
+      "meta": {
+        "qsid": "bcb:433",
+        "prefix": "ts",
+        "source": "bcb",
+        "label": "IPCA - variação mensal (série de exemplo)",
+        "unit": "%",
+        "periodicity": "monthly",
+        "license": "public",
+        "data_version": "2025-06-01T00:00:00",
+        "updated_at": "2025-06-01T00:00:00"
+      }
+    },
+    {
+      "qsid": "bcb:9999991",
+      "found": false
+    }
+  ],
+  "meta": {
+    "count": 2
+  }
+}

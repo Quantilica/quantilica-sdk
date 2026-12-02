@@ -1,0 +1,9 @@
+{
+  "type": "https://docs.quantilica.com/problems/vintage-nao-suportado",
+  "title": "Histórico de revisões não disponível para a fonte",
+  "status": 400,
+  "detail": "A QSID 'td:investidores/novos' não tem histórico de revisões: só séries do BCB, do RTN e do Tesouro Direto (preços por título, estoque, vendas e resgates) em ts:, painéis do BCB e cortes e painéis de conjuntos publicados.",
+  "instance": "/api/v2/series/td:investidores/novos/observations",
+  "qsid": "td:investidores/novos",
+  "source": "td"
+}

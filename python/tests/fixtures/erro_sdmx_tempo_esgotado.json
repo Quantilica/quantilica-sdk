@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/service-unavailable",
+  "title": "Leitura demorou demais",
+  "status": 503,
+  "detail": "A consulta passou do tempo limite; restrinja o período ou a chave.",
+  "instance": "/api/v2/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP.FATAL"
+}

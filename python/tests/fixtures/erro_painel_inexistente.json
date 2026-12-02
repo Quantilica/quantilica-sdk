@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.quantilica.com/problems/not-found",
+  "title": "Painel não encontrado",
+  "status": 404,
+  "detail": "Nenhum painel publicado com slug 'nao-existe'.",
+  "instance": "/api/v2/dashboards/nao-existe",
+  "slug": "nao-existe"
+}

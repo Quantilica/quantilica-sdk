@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/not-found",
+  "title": "Artefato SDMX não encontrado",
+  "status": 404,
+  "detail": "Nenhum dataflow QUANTILICA/DF_NADA/~ no registro; a agência é QUANTILICA, a versão 1.0. Liste em /api/v2/sdmx/structure/dataflow.",
+  "instance": "/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_NADA"
+}

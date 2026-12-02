@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/unauthorized",
+  "title": "Não autorizado",
+  "status": 401,
+  "detail": "Credencial de API ausente.",
+  "instance": "/api/v2/series/bcb:433"
+}

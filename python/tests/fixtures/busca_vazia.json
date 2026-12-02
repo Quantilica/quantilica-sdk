@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "meta": {
+    "count": 0,
+    "total": 0,
+    "limit": 25,
+    "offset": 0,
+    "total_is_capped": false,
+    "query": "zzzinexistente",
+    "source": null,
+    "theme": null
+  }
+}

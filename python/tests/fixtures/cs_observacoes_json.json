@@ -1,0 +1,128 @@
+{
+  "data": [
+    {
+      "geo_id": "ES",
+      "geo_ibge": "32",
+      "geo_nome": "Espírito Santo",
+      "period": "2026-05",
+      "value": 3.0,
+      "tipo_registro": "fatal",
+      "preliminar_na_fonte": null
+    },
+    {
+      "geo_id": "RJ",
+      "geo_ibge": "33",
+      "geo_nome": "Rio de Janeiro",
+      "period": "2026-05",
+      "value": 6.0,
+      "tipo_registro": "fatal",
+      "preliminar_na_fonte": false
+    },
+    {
+      "geo_id": "SP",
+      "geo_ibge": "35",
+      "geo_nome": "São Paulo",
+      "period": "2026-05",
+      "value": 15.0,
+      "tipo_registro": "fatal",
+      "preliminar_na_fonte": false
+    }
+  ],
+  "meta": {
+    "qsid": "cs:infosiga/sinistros/sinistros",
+    "dataset_type": "cross_section",
+    "entity_column": "geo_id",
+    "time_column": "period",
+    "columns": [
+      "geo_id",
+      "geo_ibge",
+      "geo_nome",
+      "period",
+      "value",
+      "tipo_registro",
+      "preliminar_na_fonte"
+    ],
+    "unit": "sinistros",
+    "periodicity": "cross_section",
+    "source": "infosiga",
+    "label": "Exemplo: Sinistros registrados",
+    "note": "Exemplo de nota própria de uma medida. Dado fictício, só para travar o contrato; não existe no lake. Os óbitos são contados na data do registro, não na do sinistro.",
+    "attribution": "Fonte: Órgão Fictício de Exemplo. Agregado do Quantilica por município e mês.",
+    "geo_level": "UF",
+    "entity_type": "territorio",
+    "entity_label": "Nome",
+    "entity_key_label": "UF",
+    "measure": {
+      "id": "sinistros",
+      "label": "Sinistros registrados",
+      "unit": "sinistros",
+      "additive": true
+    },
+    "dimensions": [
+      {
+        "id": "tipo_registro",
+        "label": "Tipo de registro",
+        "value": "fatal"
+      }
+    ],
+    "period_type": "mes",
+    "license": "Creative Commons Atribuição-SemDerivações 4.0 (CC BY-ND 4.0)",
+    "count": 3,
+    "total": 3,
+    "limit": 1000,
+    "data_version": "2026-11-20T12:00:00+00:00",
+    "next_cursor": null,
+    "sdmx": {
+      "frequency": {
+        "concept": "FREQ",
+        "code": "M"
+      },
+      "time": {
+        "concept": "TIME_PERIOD"
+      },
+      "entity": {
+        "concept": "REF_AREA",
+        "type": "territorio"
+      },
+      "measure": {
+        "concept": "OBS_VALUE",
+        "id": "sinistros"
+      },
+      "unit": {
+        "concept": "UNIT_MEASURE",
+        "value": "sinistros"
+      },
+      "dimensions": [
+        {
+          "id": "tipo_registro",
+          "concept": "TIPO_REGISTRO"
+        }
+      ],
+      "attributes": [
+        {
+          "id": "preliminar_na_fonte",
+          "concept": "PRELIMINAR_NA_FONTE"
+        }
+      ],
+      "preliminary": {
+        "concept": "OBS_STATUS",
+        "code": "P"
+      },
+      "structure": {
+        "agency": "QUANTILICA",
+        "version": "1.0",
+        "datastructure": {
+          "id": "DSD_INFOSIGA__SINISTROS",
+          "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=QUANTILICA:DSD_INFOSIGA__SINISTROS(1.0)",
+          "url": "https://quantilica.com/api/v2/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0"
+        },
+        "dataflow": {
+          "id": "DF_INFOSIGA__SINISTROS__SINISTROS",
+          "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__SINISTROS(1.0)",
+          "url": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__SINISTROS/1.0",
+          "data": "https://quantilica.com/api/v2/sdmx/data/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__SINISTROS/1.0"
+        }
+      }
+    }
+  }
+}

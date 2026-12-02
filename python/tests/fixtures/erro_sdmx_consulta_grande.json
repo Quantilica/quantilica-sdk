@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.quantilica.com/problems/payload-too-large",
+  "title": "Consulta grande demais",
+  "status": 413,
+  "detail": "A chave pede mais de 1 leituras (combinações de área e dimensões); restrinja os valores.",
+  "instance": "/api/v2/sdmx/data/DF_INFOSIGA__SINISTROS__SINISTROS/M.SP."
+}

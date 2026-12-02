@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "entity": "MG",
+      "period": "2026-05",
+      "date": "2026-05-01",
+      "dimensions": {
+        "tipo_registro": "fatal"
+      },
+      "measure": "sinistros",
+      "type": "delete",
+      "previous_value": 5.0,
+      "value": null,
+      "recorded_at": "2026-06-01T15:00:00+00:00",
+      "origin": "carregador-publicacao"
+    },
+    {
+      "entity": "ES",
+      "period": "2026-05",
+      "date": "2026-05-01",
+      "dimensions": {
+        "tipo_registro": "fatal"
+      },
+      "measure": "sinistros",
+      "type": "insert",
+      "previous_value": null,
+      "value": 3.0,
+      "recorded_at": "2026-06-01T14:00:00+00:00",
+      "origin": "carregador-publicacao"
+    },
+    {
+      "entity": "SP",
+      "period": "2026-05",
+      "date": "2026-05-01",
+      "dimensions": {
+        "tipo_registro": "fatal"
+      },
+      "measure": "sinistros",
+      "type": "update",
+      "previous_value": 12.0,
+      "value": 15.0,
+      "recorded_at": "2026-06-01T13:00:00+00:00",
+      "origin": "carregador-publicacao"
+    }
+  ],
+  "meta": {
+    "qsid": "cs:infosiga/sinistros/sinistros",
+    "source": "infosiga",
+    "count": 3,
+    "limit": 1000,
+    "next_cursor": null,
+    "coverage_start": "2026-05-31T12:00:00+00:00"
+  }
+}

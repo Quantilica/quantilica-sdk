@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.sdmx.org/2.1/sdmx-json-structure-schema.json",
+  "meta": {
+    "id": "QUANTILICA_a9cae956a340927b",
+    "test": false,
+    "prepared": "2026-12-02T11:01:40Z",
+    "contentLanguages": [
+      "pt-BR"
+    ],
+    "sender": {
+      "id": "QUANTILICA",
+      "name": "Quantilica"
+    }
+  },
+  "data": {
+    "codelists": [
+      {
+        "id": "CL_FREQ",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Frequência",
+        "description": "Frequência da série (códigos do mapa de conceitos SDMX).",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_FREQ/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_FREQ(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "codes": [
+          {
+            "id": "M",
+            "name": "Mensal"
+          }
+        ],
+        "isPartial": true
+      }
+    ]
+  }
+}

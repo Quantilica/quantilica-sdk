@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.sdmx.org/2.1/sdmx-json-structure-schema.json",
+  "meta": {
+    "id": "QUANTILICA_6478602815de5d98",
+    "test": false,
+    "prepared": "2026-12-02T11:01:40Z",
+    "contentLanguages": [
+      "pt-BR"
+    ],
+    "sender": {
+      "id": "QUANTILICA",
+      "name": "Quantilica"
+    }
+  },
+  "data": {
+    "codelists": [
+      {
+        "id": "CL_FREQ",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Frequência",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_FREQ/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_FREQ(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_INFOSIGA__SINISTROS__TIPO_REGISTRO",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Tipo de registro",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_INFOSIGA__SINISTROS__TIPO_REGISTRO/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_INFOSIGA__SINISTROS__TIPO_REGISTRO(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_OBS_STATUS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Situação da observação",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_OBS_STATUS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_OBS_STATUS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_REF_AREA_MESO",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Área de referência (mesorregiões)",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_REF_AREA_MESO/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_MESO(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_REF_AREA_MICRO",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Área de referência (microrregiões)",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_REF_AREA_MICRO/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_MICRO(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_REF_AREA_RGI",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Área de referência (regiões imediatas)",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_REF_AREA_RGI/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_RGI(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_REF_AREA_RGINT",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Área de referência (regiões intermediárias)",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_REF_AREA_RGINT/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_RGINT(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "CL_REF_AREA_UF_MUN_MICRO_MESO_RGI_RGINT",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Área de referência (UFs, municípios, microrregiões, mesorregiões, regiões imediatas, regiões intermediárias)",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/codelist/QUANTILICA/CL_REF_AREA_UF_MUN_MICRO_MESO_RGI_RGINT/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=QUANTILICA:CL_REF_AREA_UF_MUN_MICRO_MESO_RGI_RGINT(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      }
+    ],
+    "conceptSchemes": [
+      {
+        "id": "CS_INFOSIGA__SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Conceitos de Exemplo: sinistros por município e mês",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/conceptscheme/QUANTILICA/CS_INFOSIGA__SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=QUANTILICA:CS_INFOSIGA__SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      }
+    ],
+    "dataflows": [
+      {
+        "id": "DF_INFOSIGA__SINISTROS__SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Sinistros registrados",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas por 100 sinistros",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS_POR_100_SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      },
+      {
+        "id": "DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Exemplo: sinistros por município e mês: Vítimas por sinistro",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/dataflow/QUANTILICA/DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=QUANTILICA:DF_INFOSIGA__SINISTROS__VITIMAS_POR_SINISTRO(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      }
+    ],
+    "dataStructures": [
+      {
+        "id": "DSD_INFOSIGA__SINISTROS",
+        "agencyID": "QUANTILICA",
+        "version": "1.0",
+        "name": "Estrutura de Exemplo: sinistros por município e mês",
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://quantilica.com/api/v2/sdmx/structure/datastructure/QUANTILICA/DSD_INFOSIGA__SINISTROS/1.0",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=QUANTILICA:DSD_INFOSIGA__SINISTROS(1.0)",
+            "type": "application/vnd.sdmx.structure+json; version=2.1.0"
+          }
+        ],
+        "isExternalReference": true
+      }
+    ]
+  }
+}
