@@ -96,6 +96,28 @@ def test_csv_com_valor_vazio_vira_none(fabrica, r):
     assert out.to_polars()["value"].to_list() == [None, 1.5]
 
 
+def test_csv_e_parquet_de_conjunto_publicado_mantem_as_colunas(fabrica, r):
+    texto = "geo_id,period,value\nSP,2026-05,2\nRJ,2026-05,\n"
+    roteiro = Roteiro(resposta(200, texto, tipo="text/csv"))
+    out = r(fabrica(roteiro).series("cs:x/y/z").observations(format="csv"))
+    assert out.rows == [
+        {"geo_id": "SP", "period": "2026-05", "value": 2.0},
+        {"geo_id": "RJ", "period": "2026-05", "value": None},
+    ]
+    assert out.to_csv() == "geo_id,period,value\nSP,2026-05,2.0\nRJ,2026-05,\n"
+
+    buffer = io.BytesIO()
+    pl.DataFrame(
+        {"geo_id": ["SP"], "period": ["2026-05"], "value": [2.0]}
+    ).write_parquet(buffer)
+    roteiro = Roteiro(
+        resposta(200, buffer.getvalue(), tipo="application/vnd.apache.parquet")
+    )
+    out = r(fabrica(roteiro).series("cs:x/y/z").observations(format="parquet"))
+    assert out.rows == [{"geo_id": "SP", "period": "2026-05", "value": 2.0}]
+    assert out.to_polars().columns == ["geo_id", "period", "value"]
+
+
 def test_csv_respeita_o_limite_dado(fabrica, r):
     roteiro = Roteiro(resposta(200, "date,value\n", tipo="text/csv"))
     r(fabrica(roteiro).series("bcb:1").observations(format="csv", limit=7))
@@ -350,13 +372,32 @@ def test_conjunto_publicado_em_json_guarda_linhas_e_meta_como_vieram(
     assert out.to_dict()["meta"] == out.meta
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=KeyError,
-    reason="to_polars/to_csv só entendem linhas {date, value}; as linhas de um "
-    "conjunto "
-    "publicado (cs:) trazem geo_id/period/value e levantam KeyError('date').",
-)
-def test_conjunto_publicado_em_json_converte_para_polars(fabrica, r, replay):
+def test_conjunto_publicado_em_json_converte_no_formato_longo(fabrica, r, replay):
     out = r(fabrica(replay).series("cs:infosiga/sinistros/sinistros").observations())
-    assert out.to_polars().height == 3
+    frame = out.to_polars()
+    assert frame.height == len(out.rows) == 3
+    assert frame.columns == list(out.rows[0])
+    assert frame["geo_id"].to_list() == [row["geo_id"] for row in out.rows]
+    assert frame["period"].to_list() == [row["period"] for row in out.rows]
+    assert frame["value"].dtype.is_float()
+    assert out.to_pandas().shape == (3, len(out.rows[0]))
+    linhas = out.to_csv().splitlines()
+    assert linhas[0] == ",".join(out.rows[0])
+    assert len(linhas) == 4
+    assert linhas[1].startswith(f"{out.rows[0]['geo_id']},")
+
+
+def test_formato_longo_aceita_chave_ausente_e_valor_inteiro():
+    out = ObservationsResult(
+        [
+            {"geo_id": "SP", "period": "2026-05", "value": 2},
+            {"geo_id": "RJ", "period": "2026-05", "value": None, "tipo": "fatal"},
+        ]
+    )
+    frame = out.to_polars()
+    assert frame.columns == ["geo_id", "period", "value", "tipo"]
+    assert frame["value"].to_list() == [2.0, None]
+    assert frame["tipo"].to_list() == [None, "fatal"]
+    assert out.to_csv() == (
+        "geo_id,period,value,tipo\nSP,2026-05,2,\nRJ,2026-05,,fatal\n"
+    )

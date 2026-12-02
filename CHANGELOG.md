@@ -26,6 +26,11 @@ independentes; cada entrada diz a qual pertence. Tags: `python-vX.Y.Z` e `r-vX.Y
 
 - `py.typed` (o pacote passa a publicar os tipos), ruff e pyright no desenvolvimento.
 
+### Corrigido
+
+- `Retry-After` que não é número nem data HTTP deixa de levantar `ValueError`: sem dica válida do servidor, o cliente espera pelo recuo exponencial e tenta de novo.
+- `observations()` de um conjunto publicado (`cs:`, `panel:`): `to_polars()`, `to_pandas()` e `to_csv()` deixam de levantar `KeyError('date')` e devolvem as colunas do formato longo (`geo_id`, `period`, `value` e as dimensões), com `period` em texto e `value` numérico. Em `format="csv"` e `format="parquet"` as linhas mantêm as colunas que a API mandou.
+
 ## R 0.4.0
 
 - Sem mudança de código: o pacote passa a viver neste repositório. Instalação:

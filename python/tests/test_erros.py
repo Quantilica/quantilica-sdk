@@ -355,13 +355,6 @@ def test_post_do_lote_tambem_e_repetido_com_o_mesmo_corpo(fabrica, r, gravacoes)
     assert len(fabrica.sleeps) == 1
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=ValueError,
-    reason="Retry-After que não é número nem data HTTP derruba o cliente com "
-    "ValueError "
-    "em vez de cair no recuo exponencial (client._parse_retry_after).",
-)
 def test_retry_after_invalido_cai_no_recuo_exponencial(fabrica, r, gravacoes):
     roteiro = Roteiro(
         _limite(gravacoes, **{"retry-after": "logo"}),

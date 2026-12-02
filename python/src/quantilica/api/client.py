@@ -45,6 +45,11 @@ SDMX_AGENCY = "QUANTILICA"
 class ObservationsResult:
     """Observações de uma série: linhas ``{"date", "value"}`` + ``meta``.
 
+    Num conjunto publicado (``cs:``/``panel:``) as linhas não trazem ``date``: vêm no
+    formato longo da API (``geo_id``, ``period``, ``value`` e as dimensões do conjunto).
+    ``to_polars``, ``to_pandas`` e ``to_csv`` devolvem então essas colunas como vieram,
+    com ``period`` em texto (``AAAA``, ``AAAA-MM``...) e ``value`` numérico.
+
     Com ``vintage``, ``meta`` traz ``vintage`` (o instante, em ISO UTC) e
     ``vintage_coverage_start`` (início da cobertura do histórico), expostos também
     como propriedades. Em ``csv``/``parquet`` o ``meta`` vem vazio.
@@ -73,6 +78,14 @@ class ObservationsResult:
 
         if self.format == "parquet" and self.raw is not None:
             return pl.read_parquet(io.BytesIO(self.raw))
+        if not self._is_date_value():
+            frame = pl.DataFrame(
+                {c: [r.get(c) for r in self.rows] for c in self._columns()},
+                infer_schema_length=None,
+            )
+            if "value" in frame.columns:
+                frame = frame.with_columns(pl.col("value").cast(pl.Float64))
+            return frame
         return pl.DataFrame(
             {
                 "date": [r["date"] for r in self.rows],
@@ -87,9 +100,18 @@ class ObservationsResult:
     def to_csv(self) -> str:
         out = io.StringIO()
         writer = csv.writer(out, lineterminator="\n")
-        writer.writerow(["date", "value"])
-        writer.writerows((r["date"], r["value"]) for r in self.rows)
+        columns = ["date", "value"] if self._is_date_value() else self._columns()
+        writer.writerow(columns)
+        writer.writerows([r.get(c) for c in columns] for r in self.rows)
         return out.getvalue()
+
+    def _is_date_value(self) -> bool:
+        """Série simples (``date``/``value``); falso no formato longo dos conjuntos."""
+        return all("date" in r for r in self.rows)
+
+    def _columns(self) -> list[str]:
+        """Colunas das linhas, na ordem em que aparecem."""
+        return list(dict.fromkeys(k for r in self.rows for k in r))
 
 
 #: Colunas opcionais: só entram no frame quando alguma linha as traz (vendas e resgates
@@ -247,8 +269,10 @@ def _parse_retry_after(value: str | None) -> float | None:
         return max(0.0, float(value))
     except ValueError:
         pass
-    parsed = email.utils.parsedate_to_datetime(value)
-    if parsed is None:
+    try:
+        parsed = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        # Nem número nem data HTTP: sem dica do servidor, vale o recuo exponencial.
         return None
     return max(0.0, parsed.timestamp() - time.time())
 
@@ -435,18 +459,21 @@ def _rev_params(
 def _raw_result(reply: _Reply, fmt: str) -> ObservationsResult:
     if fmt == "csv":
         reader = csv.DictReader(io.StringIO(reply.content.decode("utf-8")))
-        rows = [
-            {"date": r["date"], "value": float(r["value"]) if r["value"] else None}
+        rows: list[dict[str, Any]] = [
+            {**r, "value": float(r["value"]) if r.get("value") else None}
             for r in reader
         ]
     else:
         import polars as pl
 
         frame = pl.read_parquet(io.BytesIO(reply.content))
-        rows = [
-            {"date": d.isoformat(), "value": v}
-            for d, v in zip(frame["date"], frame["value"], strict=True)
-        ]
+        if "date" in frame.columns:
+            rows = [
+                {"date": d.isoformat(), "value": v}
+                for d, v in zip(frame["date"], frame["value"], strict=True)
+            ]
+        else:
+            rows = frame.to_dicts()
     return ObservationsResult(rows, {}, raw=reply.content, format=fmt)
 
 
