@@ -1,0 +1,70 @@
+# Verificação diária da API pública com o SDK Python: poucas leituras com uma
+# credencial só de leitura (segredo QUANTILICA_API_KEY, chave `qd_test_` do plano
+# gratuito). Sem o segredo (fork, ou ainda não configurado), sai com sucesso avisando
+# que pulou. Falha abre (ou comenta numa) issue; não bloqueia nada.
+name: Verificação da API
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Leituras na API pública
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: python
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          enable-cache: false
+
+      - name: Install dependencies
+        run: uv sync --no-dev
+
+      - name: Verificar a API
+        env:
+          QUANTILICA_API_KEY: ${{ secrets.QUANTILICA_API_KEY }}
+        run: uv run --no-sync python scripts/verificar_api.py
+
+  abrir-issue:
+    name: Abrir issue em caso de falha
+    needs: verificar
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+
+    steps:
+      - name: Abrir ou comentar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITULO: "Verificação diária da API falhou"
+        run: |
+          corpo="A verificação agendada da API pública falhou. Detalhes: ${RUN_URL}"
+          numero=$(gh issue list --state open --search "\"${TITULO}\" in:title" \
+            --json number --jq '.[0].number // empty')
+          if [ -n "${numero}" ]; then
+            gh issue comment "${numero}" --body "${corpo}"
+          else
+            gh issue create --title "${TITULO}" --body "${corpo}"
+          fi
