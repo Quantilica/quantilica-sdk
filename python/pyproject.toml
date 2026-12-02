@@ -42,6 +42,8 @@ dev = [
     "polars>=1.0",
     "pandas>=2.0",
     "pyarrow>=15",
+    "pytest-cov>=7.1.0",
+    "pytest-socket>=0.8.1",
 ]
 
 [build-system]
@@ -62,7 +64,7 @@ required-version = ">=0.9"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["-p", "no:cacheprovider"]
+addopts = ["-p", "no:cacheprovider", "--disable-socket", "--allow-unix-socket"]
 
 [tool.ruff]
 line-length = 88
@@ -72,4 +74,4 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["src", "scripts"]
+include = ["src", "scripts", "tests"]
