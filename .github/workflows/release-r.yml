@@ -1,0 +1,42 @@
+# Cria a release do GitHub do SDK R quando se empurra uma tag `r-vX.Y.Z`. O pacote
+# é instalado direto do repositório (`pak::pak("Quantilica/quantilica-sdk/r")`); a
+# release marca a versão e carrega as notas.
+name: Release R
+
+on:
+  push:
+    tags:
+      - "r-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Check tag matches DESCRIPTION
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          declarada=$(sed -n 's/^Version: *//p' r/DESCRIPTION | tr -d '[:space:]')
+          if [ -z "${declarada}" ] || [ "${TAG}" != "r-v${declarada}" ]; then
+            echo "::error::a tag ${TAG} não bate com a Version do DESCRIPTION (${declarada})"
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "${TAG}" --verify-tag --title "SDK R ${TAG#r-v}" --generate-notes
