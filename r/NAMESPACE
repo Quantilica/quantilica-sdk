@@ -1,0 +1,13 @@
+# Gerado manualmente (sem roxygen2 no build).
+export(quantilica_batch)
+export(quantilica_client)
+export(quantilica_observations)
+export(quantilica_releases)
+export(quantilica_revisions)
+export(quantilica_sdmx_data)
+export(quantilica_search)
+export(quantilica_series)
+export(quantilica_structure)
+importFrom(purrr,list_rbind)
+importFrom(purrr,map)
+importFrom(tibble,tibble)

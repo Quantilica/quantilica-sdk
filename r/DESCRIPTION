@@ -1,0 +1,23 @@
+Package: quantilica
+Title: Cliente Oficial da API v2 da Quantilica
+Version: 0.4.0
+Authors@R: person("Quantilica", role = c("aut", "cre"), email = "contato@quantilica.com")
+Description: Acesso a séries temporais (inclusive os valores como eram conhecidos numa
+    data, `vintage`, e os eventos de revisão), busca, lotes e divulgações da
+    API v2 da Quantilica, com retorno em tibble, respeito a Retry-After em 429 e
+    cache HTTP por ETag. Também lê as mensagens SDMX-JSON de dado e de estrutura
+    dos conjuntos publicados e consulta os dados pelo SDMX REST (`/sdmx/data`,
+    em JSON ou CSV).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    httr2 (>= 1.0.0),
+    jsonlite,
+    tibble,
+    purrr (>= 1.0.0),
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    webfakes
+Config/testthat/edition: 3
