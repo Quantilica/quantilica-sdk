@@ -1,0 +1,181 @@
+# Testes dos dois SDKs. O workflow compartilhado de testes da organização assume o
+# projeto na raiz do repositório e não aceita diretório de trabalho; como o Python
+# vive em `python/`, o job abaixo repete os mesmos passos (uv, ruff, pytest, pyright
+# bloqueante) com `working-directory: python`.
+name: Test
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md", "LICENSE"]
+  pull_request:
+    branches: [main]
+    paths-ignore: ["*.md", "LICENSE"]
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    defaults:
+      run:
+        shell: bash
+        working-directory: python
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/pyproject.toml
+
+      - name: Set up Python ${{ matrix.python }}
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+        run: uv python install "$PYTHON_VERSION"
+
+      - name: Install dependencies
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+        run: uv sync --group dev --python "$PYTHON_VERSION"
+
+      - name: Lint with ruff
+        run: |
+          uv run --no-sync ruff check
+          uv run --no-sync ruff format --check
+
+      - name: Type check with pyright
+        run: uv run --no-sync pyright
+
+      - name: Run tests
+        run: uv run --no-sync pytest --durations=10
+
+  wheel:
+    name: Wheel (namespace)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: python
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          enable-cache: false
+
+      - name: Build
+        run: uv build
+
+      # O SDK vive no namespace quantilica.api: um quantilica/__init__.py no wheel
+      # encobriria quantilica.core e quantilica.cli.
+      - name: Check wheel layout
+        run: |
+          python3 - <<'PY'
+          import glob
+          import sys
+          import zipfile
+
+          wheels = glob.glob("dist/*.whl")
+          if len(wheels) != 1:
+              sys.exit(f"esperava 1 wheel, achei {wheels}")
+          nomes = zipfile.ZipFile(wheels[0]).namelist()
+          if "quantilica/__init__.py" in nomes:
+              sys.exit("o wheel não pode conter quantilica/__init__.py")
+          if "quantilica/api/__init__.py" not in nomes:
+              sys.exit("faltou quantilica/api/__init__.py no wheel")
+          fora = [n for n in nomes if not n.startswith(("quantilica/api/", "quantilica_sdk-"))]
+          if fora:
+              sys.exit(f"arquivos fora de quantilica/api/: {fora}")
+          print("wheel ok:", len(nomes), "arquivos")
+          PY
+
+  r:
+    name: R (pacote instalado + testthat)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      # Instala as dependências do DESCRIPTION (Imports e Suggests) por pak, com cache.
+      - name: Install R dependencies
+        uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          working-directory: r
+          extra-packages: any::rcmdcheck
+          cache-version: 1
+
+      # Instala o pacote DE VERDADE numa biblioteca limpa (exercita o NAMESPACE) e roda
+      # a suíte testthat contra ele. Nada pula: faltou dependência, o run-installed.R
+      # sai com erro.
+      - name: Install the package into a clean library
+        env:
+          R_SDK_LIB: ${{ runner.temp }}/r-sdk-lib
+        run: |
+          mkdir -p "${R_SDK_LIB}"
+          R CMD INSTALL --no-docs --library="${R_SDK_LIB}" r
+
+      - name: Run the testthat suite against the installed package
+        env:
+          R_LIBS: ${{ runner.temp }}/r-sdk-lib
+        run: Rscript r/tests/run-installed.R
+
+      - name: R CMD check
+        shell: Rscript {0}
+        run: |
+          rcmdcheck::rcmdcheck(
+            "r",
+            args = c("--no-manual", "--as-cran"),
+            error_on = "error",
+            check_dir = file.path(Sys.getenv("RUNNER_TEMP"), "rcheck")
+          )
+
+  zizmor:
+    name: Audit de workflows (zizmor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          enable-cache: false
+
+      - name: Audit workflows with zizmor
+        run: uvx zizmor --no-online-audits --min-severity high .github/workflows
