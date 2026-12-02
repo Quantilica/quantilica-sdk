@@ -9,6 +9,8 @@ Description: Acesso a séries temporais (inclusive os valores como eram conhecid
     dos conjuntos publicados e consulta os dados pelo SDMX REST (`/sdmx/data`,
     em JSON ou CSV).
 License: MIT + file LICENSE
+URL: https://github.com/Quantilica/quantilica-sdk
+BugReports: https://github.com/Quantilica/quantilica-sdk/issues
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports:

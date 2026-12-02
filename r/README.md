@@ -5,7 +5,7 @@ Cliente oficial da API v2 da Quantilica para R (tidyverse: retorna `tibble`).
 ## Quickstart (5 minutos)
 
 ```r
-# install.packages("pak"); pak::pak("quantilica/quantilica-r")  # ou devtools::install("sdk/r")
+# install.packages("pak"); pak::pak("Quantilica/quantilica-sdk/r")  # ou, no clone: devtools::install("r")
 Sys.setenv(QUANTILICA_API_KEY = "qd_live_...")
 
 library(quantilica)
@@ -135,8 +135,8 @@ para a repetição em 429 e o cache por ETag, um servidor local do `webfakes`) e
 rodar contra o pacote **instalado**, para exercitar o `NAMESPACE`:
 
 ```sh
-R CMD INSTALL --library=/caminho/da/lib sdk/r
-R_LIBS=/caminho/da/lib Rscript sdk/r/tests/run-installed.R
+R CMD INSTALL --library=/caminho/da/lib r
+R_LIBS=/caminho/da/lib Rscript r/tests/run-installed.R
 ```
 
 Precisa de `httr2`, `jsonlite`, `tibble`, `purrr`, `testthat` e `webfakes` (o script sai com

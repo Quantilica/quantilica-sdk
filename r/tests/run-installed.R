@@ -1,8 +1,8 @@
 # Roda a suíte testthat contra o pacote INSTALADO (exercita o NAMESPACE).
 #
 # Uso (a biblioteca com o pacote e as dependências vem de R_LIBS):
-#   R CMD INSTALL --library=<lib> sdk/r
-#   R_LIBS=<lib> Rscript sdk/r/tests/run-installed.R
+#   R CMD INSTALL --library=<lib> r
+#   R_LIBS=<lib> Rscript r/tests/run-installed.R
 #
 # Sai com status 2 se faltar dependência (nunca "passa" sem rodar), 1 se algum teste
 # falhar, der erro ou for pulado (pulo = teste que não rodou), 0 se tudo passou.
