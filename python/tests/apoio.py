@@ -1,6 +1,6 @@
 """Apoio da suíte: respostas gravadas da API v2 e clientes sobre ``MockTransport``.
 
-Nenhum teste abre conexão: todo cliente recebe um ``httpx.Client`` (ou ``AsyncClient``)
+Nenhum teste abre conexão: todo cliente recebe um ``httpx2.Client`` (ou ``AsyncClient``)
 com transporte simulado. As respostas vêm de ``tests/fixtures/``, gravadas da API real;
 ``respostas.json`` guarda, para cada uma, o pedido que a produziu (método, caminho,
 query, ``Accept``, corpo JSON, se levava credencial). O ``Replay`` só responde quando o
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-import httpx
+import httpx2
 
 from quantilica.api import AsyncQuantilica, Quantilica
 from quantilica.api.client import DEFAULT_BASE_URL
@@ -71,14 +71,14 @@ class Gravacoes:
     def corpo(self, nome: str) -> Any:
         return json.loads(self.conteudo(nome))
 
-    def resposta(self, nome: str, **cabecalhos: str) -> httpx.Response:
+    def resposta(self, nome: str, **cabecalhos: str) -> httpx2.Response:
         item = self.indice[nome]["response"]
         headers = {**item["headers"], **cabecalhos}
-        return httpx.Response(
+        return httpx2.Response(
             item["status"], headers=headers, content=self.conteudo(nome)
         )
 
-    def achar(self, request: httpx.Request) -> str | None:
+    def achar(self, request: httpx2.Request) -> str | None:
         autorizado = request.headers.get("authorization")
         if autorizado is not None:
             assert autorizado == f"Bearer {CHAVE}"
@@ -100,11 +100,11 @@ class Replay:
 
     def __init__(self, gravacoes: Gravacoes) -> None:
         self.gravacoes = gravacoes
-        self.chamadas: list[httpx.Request] = []
+        self.chamadas: list[httpx2.Request] = []
         #: nomes das gravações usadas, na ordem
         self.usadas: list[str] = []
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         self.chamadas.append(request)
         nome = self.gravacoes.achar(request)
         if nome is None:
@@ -120,7 +120,7 @@ class Replay:
 class Roteiro:
     """Transporte que devolve as respostas na ordem dada e guarda os pedidos.
 
-    Cada item é um ``httpx.Response`` ou um chamável ``(request) -> Response``. A
+    Cada item é um ``httpx2.Response`` ou um chamável ``(request) -> Response``. A
     última resposta se repete quando os pedidos passam do roteiro, a menos que
     ``estrito`` (o padrão) peça falha.
     """
@@ -128,9 +128,9 @@ class Roteiro:
     def __init__(self, *respostas: Any, estrito: bool = True) -> None:
         self.respostas: list[Any] = list(respostas)
         self.estrito = estrito
-        self.chamadas: list[httpx.Request] = []
+        self.chamadas: list[httpx2.Request] = []
 
-    def __call__(self, request: httpx.Request) -> httpx.Response:
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
         self.chamadas.append(request)
         indice = len(self.chamadas) - 1
         if indice >= len(self.respostas):
@@ -138,7 +138,7 @@ class Roteiro:
                 raise AssertionError(f"pedido além do roteiro: {request.url}")
             indice = len(self.respostas) - 1
         item: Any = self.respostas[indice]
-        if isinstance(item, httpx.Response):
+        if isinstance(item, httpx2.Response):
             return item
         return item(request)
 
@@ -153,19 +153,19 @@ def resposta(
     *,
     tipo: str = "application/json",
     **cabecalhos: str,
-) -> httpx.Response:
+) -> httpx2.Response:
     """Resposta artesanal: ``dict``/``list`` vira JSON; ``str``/``bytes`` vai cru."""
     headers = {"content-type": tipo, **cabecalhos}
     if corpo is None:
-        return httpx.Response(status, headers=cabecalhos, content=b"")
+        return httpx2.Response(status, headers=cabecalhos, content=b"")
     if isinstance(corpo, str):
         corpo = corpo.encode("utf-8")
     elif not isinstance(corpo, bytes):
         corpo = json.dumps(corpo).encode("utf-8")
-    return httpx.Response(status, headers=headers, content=corpo)
+    return httpx2.Response(status, headers=headers, content=corpo)
 
 
-def problema(tipo: str, status: int, **extra: Any) -> httpx.Response:
+def problema(tipo: str, status: int, **extra: Any) -> httpx2.Response:
     """Resposta Problem Details artesanal (``application/problem+json``)."""
     corpo = {
         "type": f"https://docs.quantilica.com/problems/{tipo}",
@@ -193,19 +193,19 @@ class Fabrica:
         self._http: list[Any] = []
 
     def __call__(
-        self, handler: Callable[[httpx.Request], httpx.Response], chave=CHAVE, **kw
+        self, handler: Callable[[httpx2.Request], httpx2.Response], chave=CHAVE, **kw
     ):
-        transporte = httpx.MockTransport(handler)
+        transporte = httpx2.MockTransport(handler)
         if self.assincrono:
 
             async def dormir(segundos: float) -> None:
                 self.sleeps.append(segundos)
 
-            http = httpx.AsyncClient(transport=transporte)
+            http = httpx2.AsyncClient(transport=transporte)
             kw.setdefault("sleep", dormir)
             cliente = AsyncQuantilica(chave, http_client=http, **kw)
         else:
-            http = httpx.Client(transport=transporte)
+            http = httpx2.Client(transport=transporte)
             kw.setdefault("sleep", self.sleeps.append)
             cliente = Quantilica(chave, http_client=http, **kw)
         self._http.append(http)
@@ -217,7 +217,7 @@ class Fabrica:
 
     def fechar(self) -> None:
         for http in self._http:
-            if isinstance(http, httpx.AsyncClient):
+            if isinstance(http, httpx2.AsyncClient):
                 asyncio.run(http.aclose())
             else:
                 http.close()

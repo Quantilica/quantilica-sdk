@@ -12,6 +12,13 @@ independentes; cada entrada diz a qual pertence. Tags: `python-vX.Y.Z` e `r-vX.Y
   workflows de release: tag `python-v*` publica no PyPI; tag `r-v*` cria a release do
   GitHub.
 
+### Alterado
+
+- **Incompatível (Python):** a dependência HTTP passa de `httpx` para `httpx2`
+  (`httpx2>=2.12.0`). O parâmetro `http_client` agora espera um cliente `httpx2`
+  (`httpx2.Client` ou `httpx2.AsyncClient`); um `httpx.Client` construído fora do SDK
+  deve ser trocado pelo equivalente de `httpx2`.
+
 ## Python 0.5.0
 
 ### Alterado

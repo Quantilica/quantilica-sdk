@@ -1,6 +1,6 @@
 """Cache HTTP em memória: ``ETag``/``If-None-Match`` e resposta 304."""
 
-import httpx
+import httpx2
 import pytest
 from apoio import Roteiro, resposta
 
@@ -100,7 +100,7 @@ def test_post_nunca_usa_o_cache_mesmo_com_etag(fabrica, r):
 
 
 def test_erros_nao_entram_no_cache(fabrica, r):
-    erro = httpx.Response(
+    erro = httpx2.Response(
         404,
         headers={"etag": '"e"', "content-type": "application/problem+json"},
         content=b'{"type": "https://docs.quantilica.com/problems/not-found"}',
@@ -114,7 +114,7 @@ def test_erros_nao_entram_no_cache(fabrica, r):
 
 
 def test_cache_tem_tamanho_maximo_e_descarta_o_mais_antigo(fabrica, r):
-    def serie(request: httpx.Request) -> httpx.Response:
+    def serie(request: httpx2.Request) -> httpx2.Response:
         return resposta(200, {"p": request.url.path}, etag=f'"{request.url.path}"')
 
     roteiro = Roteiro(*[serie] * 5)
@@ -129,7 +129,7 @@ def test_cache_tem_tamanho_maximo_e_descarta_o_mais_antigo(fabrica, r):
 
 
 def test_entrada_revalidada_conta_como_recente_no_descarte(fabrica, r):
-    def servidor(request: httpx.Request) -> httpx.Response:
+    def servidor(request: httpx2.Request) -> httpx2.Response:
         etag = f'"{request.url.path}"'
         if request.headers.get("if-none-match") == etag:
             return resposta(304, None, etag=etag)

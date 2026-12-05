@@ -5,7 +5,7 @@ import inspect
 import re
 import time
 
-import httpx
+import httpx2
 import pytest
 from apoio import CHAVE, Roteiro, resposta
 from pytest_socket import SocketBlockedError
@@ -15,14 +15,14 @@ from quantilica.api import AsyncQuantilica, Quantilica, QuantilicaError
 from quantilica.api.client import AsyncSeriesRef, SeriesRef
 
 
-def test_with_fecha_o_httpx_proprio():
+def test_with_fecha_o_httpx2_proprio():
     with Quantilica(CHAVE) as q:
         http = q._http
-        assert isinstance(http, httpx.Client) and not http.is_closed
+        assert isinstance(http, httpx2.Client) and not http.is_closed
     assert http.is_closed
 
 
-def test_close_e_idempotente_e_fecha_o_httpx_proprio():
+def test_close_e_idempotente_e_fecha_o_httpx2_proprio():
     q = Quantilica(CHAVE)
     q.close()
     q.close()
@@ -39,11 +39,11 @@ def test_with_nao_fecha_o_cliente_injetado(fabrica_sync):
     assert not q._http.is_closed
 
 
-def test_async_with_fecha_o_httpx_proprio():
+def test_async_with_fecha_o_httpx2_proprio():
     async def usar():
         async with AsyncQuantilica(CHAVE) as q:
             http = q._http
-            assert isinstance(http, httpx.AsyncClient) and not http.is_closed
+            assert isinstance(http, httpx2.AsyncClient) and not http.is_closed
         return http
 
     assert asyncio.run(usar()).is_closed
@@ -61,7 +61,7 @@ def test_aclose_nao_fecha_o_cliente_injetado(fabrica_async):
     assert not q._http.is_closed
 
 
-def test_timeout_vai_para_o_httpx_proprio():
+def test_timeout_vai_para_o_httpx2_proprio():
     with Quantilica(CHAVE, timeout=7.5) as q:
         assert q._http.timeout.read == 7.5
     with Quantilica() as q:
@@ -116,7 +116,7 @@ def test_clientes_sincrono_e_assincrono_tem_a_mesma_superficie():
 def test_a_suite_bloqueia_a_rede_no_cliente_sincrono():
     """Sem transporte simulado o socket falha: nenhum teste sai para a rede."""
     with Quantilica(CHAVE, "http://127.0.0.1:9", max_retries=0) as q:
-        with pytest.raises((SocketBlockedError, httpx.ConnectError)):
+        with pytest.raises((SocketBlockedError, httpx2.ConnectError)):
             q.series("bcb:1").metadata()
 
 
@@ -126,9 +126,11 @@ def test_a_suite_bloqueia_a_rede_no_cliente_assincrono():
         async with AsyncQuantilica(CHAVE, "http://127.0.0.1:9", max_retries=0) as q:
             await q.series("bcb:1").metadata()
 
-    # o anyio do httpx pode embrulhar a falha num grupo de exceções
-    with pytest.raises((SocketBlockedError, httpx.ConnectError, ExceptionGroup)) as exc:
+    # o anyio do httpx2 pode embrulhar a falha num grupo de exceções
+    with pytest.raises(
+        (SocketBlockedError, httpx2.ConnectError, ExceptionGroup)
+    ) as exc:
         asyncio.run(chamar())
     assert "SocketBlockedError" in repr(exc.value) or isinstance(
-        exc.value, httpx.ConnectError
+        exc.value, httpx2.ConnectError
     )

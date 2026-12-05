@@ -721,8 +721,8 @@ class Quantilica:
     """Cliente síncrono da API v2.
 
     ``http_client`` aceita qualquer objeto com ``request(method, url, headers=,
-    params=, json=)`` no estilo httpx (ex.: ``httpx.Client`` ou o ``TestClient``
-    do Starlette); por padrão cria um ``httpx.Client``.
+    params=, json=)`` no estilo httpx (ex.: ``httpx2.Client`` ou o ``TestClient``
+    do Starlette); por padrão cria um ``httpx2.Client``.
     """
 
     def __init__(
@@ -751,9 +751,9 @@ class Quantilica:
         self._sleep = sleep
         self._owns_http = http_client is None
         if http_client is None:
-            import httpx
+            import httpx2
 
-            http_client = httpx.Client(timeout=timeout)
+            http_client = httpx2.Client(timeout=timeout)
         self._http = http_client
 
     def __enter__(self) -> Quantilica:
@@ -1017,7 +1017,7 @@ class AsyncSeriesRef:
 
 
 class AsyncQuantilica:
-    """Versão assíncrona de :class:`Quantilica` (``httpx.AsyncClient``)."""
+    """Versão assíncrona de :class:`Quantilica` (``httpx2.AsyncClient``)."""
 
     def __init__(
         self,
@@ -1045,9 +1045,9 @@ class AsyncQuantilica:
         self._sleep = sleep
         self._owns_http = http_client is None
         if http_client is None:
-            import httpx
+            import httpx2
 
-            http_client = httpx.AsyncClient(timeout=timeout)
+            http_client = httpx2.AsyncClient(timeout=timeout)
         self._http = http_client
 
     async def __aenter__(self) -> AsyncQuantilica:
