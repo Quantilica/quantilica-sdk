@@ -15,6 +15,11 @@ if (length(missing_pkgs) > 0L) {
 
 args <- commandArgs(trailingOnly = FALSE)
 file_arg <- sub("^--file=", "", args[grepl("^--file=", args)])
+if (length(file_arg) != 1L) {
+  # O R CMD check executa os .R de tests/ por entrada padrão (sem --file=) e a
+  # suíte já roda pelo tests/testthat.R; aqui não há caminho do script.
+  quit(status = 0L)
+}
 here <- dirname(normalizePath(file_arg))
 res <- as.data.frame(testthat::test_dir(
   file.path(here, "testthat"),
